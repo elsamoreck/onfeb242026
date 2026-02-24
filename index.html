@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Things That Turn Her On</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(48px, 11vw, 120px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Turn-On Sections */
+        .turnon {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .turnon-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .turnon-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .turnon-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .turnon-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .turnon-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .turnon-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .turnon h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .turnon p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .turnon strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .turnon em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Demonstrate Box */
+        .demonstrate-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .demonstrate-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .demonstrate-content {
+            padding: 20px 26px 26px;
+        }
+
+        .demonstrate-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .demonstrate-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .demonstrate-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .demonstrate-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Psychology Box */
+        .psychology-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .psychology-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .psychology-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .turnon-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>SEXUAL PSYCHOLOGY</span>
+        </div>
+        <h1><span class="accent">THINGS THAT<br>TURN HER ON</span></h1>
+        <p class="hero-sub">Stop guessing. Two psychological triggers that create genuine arousal—not what you think matters, but what actually makes her want you.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>You think romance, compliments, and nice gestures turn her on. They don't. These create comfort, not arousal. Women experience sexual attraction through completely different triggers than men—and most men never learn what actually creates desire. You're doing things that make her like you as a person while failing to do things that make her want to sleep with you. This confusion costs you sexual opportunities with women who would be attracted if you understood female arousal psychology.</p>
+            <p>These two turn-ons are psychological triggers that create genuine sexual desire in women. They're not manipulation or tricks—they're biological and psychological realities of how female attraction works differently from male attraction. When you demonstrate these consistently, you stop being the nice guy she likes but doesn't want sexually and become the man she thinks about obsessively. This is what actually turns her on.</p>
+        </section>
+
+        <section class="turnon">
+            <div class="turnon-bg">01</div>
+            <div class="turnon-content">
+                <div class="turnon-header">
+                    <div class="turnon-num"><span>01</span></div>
+                    <span class="turnon-tag">TURN-ON ONE</span>
+                </div>
+                <h2>DEMONSTRATED COMPETENCE—WATCHING YOU EXCEL AT ANYTHING</h2>
+                <p>Telling her about your achievements does nothing. Watching you demonstrate competence triggers primal arousal. <strong>When she sees you excel at any skill—fixing something, leading a group, solving complex problem, performing physically—it activates biological attraction circuits tied to mate selection for competent partners.</strong></p>
+                <p>This works regardless of the skill domain. Could be professional expertise, physical ability, social leadership, problem-solving under pressure, creative mastery. <em>The trigger isn't what you're good at—it's witnessing your competence in action. Her brain registers "this man has valuable skills" and arousal follows automatically as biological mate-selection programming activates.</em></p>
+                <p>The key is demonstration, not declaration. Don't tell her you're good at things—create situations where she watches you be good at things. When she sees you command a room, fix a broken item with ease, navigate a complex situation confidently, or perform a skill at high level, her arousal increases involuntarily. This competence display signals genetic fitness more powerfully than any words could.</p>
+                <div class="demonstrate-box">
+                    <h3>HOW TO DEMONSTRATE COMPETENCE</h3>
+                    <div class="demonstrate-content">
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Professional situations: let her see you handle work challenges, lead meetings, solve problems others can't. Competence in your domain.</p>
+                        </div>
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Physical tasks: fix something broken casually, move heavy objects easily, demonstrate strength or coordination naturally.</p>
+                        </div>
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Social leadership: navigate complex social situations smoothly, command respect in group settings, handle conflict decisively.</p>
+                        </div>
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Creative mastery: play instrument well, cook exceptional meal, demonstrate artistic skill. Excellence in any creative domain triggers arousal.</p>
+                        </div>
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Problem-solving under pressure: stay calm when things go wrong, fix problems quickly, make decisions confidently in chaos.</p>
+                        </div>
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Create opportunities for her to witness your competence naturally. The observation triggers arousal her conscious mind doesn't control.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="psychology-box">
+                    <h3>WHY THIS TURNS HER ON</h3>
+                    <p>Female arousal evolved to select for competent mates who could provide and protect. Watching you demonstrate skill triggers ancient biological programming assessing mate quality. Her brain registers competence as genetic fitness and survival value—creating involuntary arousal response. This works across all skill domains because the trigger is witnessing mastery itself, not specific abilities. You signal you're capable, valuable, and high-quality through demonstrated excellence—her body responds with attraction she can't consciously control.</p>
+                </div>
+            </div>
+        </turnon>
+
+        <section class="turnon">
+            <div class="turnon-bg">02</div>
+            <div class="turnon-content">
+                <div class="turnon-header">
+                    <div class="turnon-num"><span>02</span></div>
+                    <span class="turnon-tag">TURN-ON TWO</span>
+                </div>
+                <h2>SELECTIVE UNAVAILABILITY—YOU HAVE PRIORITIES BEYOND HER</h2>
+                <p>Always available men kill arousal. Men with priorities beyond her create it. <strong>When you demonstrate genuine commitment to mission, career, fitness, or purpose that sometimes takes priority over her—it triggers powerful arousal through creating perceived value and healthy competition for your attention.</strong></p>
+                <p>This isn't playing games or artificial scarcity—it's genuine unavailability from real priorities. When you cancel plans occasionally because work demands it, or you're unavailable because training is non-negotiable, or you're focused on building something important, she experiences you as high-value. <em>Men with nothing going on are always available—and never sexually attractive. Men with missions are selective with time—and women compete for that scarce attention.</em></p>
+                <p>The psychology is simple: scarcity creates value, abundance creates worthlessness. When your time and attention are freely available without limit, they become worthless. When they're selective because you have genuine priorities, they become precious. She works harder to secure the time you give, thinks about you more when you're unavailable, and experiences arousal from having to compete for your focus.</p>
+                <div class="demonstrate-box">
+                    <h3>HOW TO DEMONSTRATE SELECTIVE UNAVAILABILITY</h3>
+                    <div class="demonstrate-content">
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Never cancel gym, work, or personal development for dates: offer alternative times, never sacrifices. Your priorities are non-negotiable.</p>
+                        </div>
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Sometimes be genuinely unavailable: "Can't tonight, have work deadline" or "Training session is non-negotiable, free Thursday?"</p>
+                        </div>
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Talk about your mission naturally: career goals, business building, fitness targets. Show you're building something beyond dating.</p>
+                        </div>
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Occasionally deprioritize her for genuine reason: project launch, competition prep, important deadline. Real priorities, not games.</p>
+                        </div>
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>Never be infinitely available: even if free, sometimes say "Not tonight, catching up on work/training/project."</p>
+                        </div>
+                        <div class="demonstrate-item">
+                            <div class="bullet">✓</div>
+                            <p>The arousal comes from her competing for scarce resource—your time. Make it genuinely scarce through real priorities.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="psychology-box">
+                    <h3>WHY THIS TURNS HER ON</h3>
+                    <p>Selective unavailability signals high value and triggers competition for your attention. Men with nothing going on are always available—registering as low-value. Men with missions are selective—registering as high-value prizes worth pursuing. When you have genuine priorities beyond her, she experiences uncertainty about securing your full attention. This uncertainty creates obsessive thinking, investment in earning your focus, and arousal from the challenge of competing for you. The scarcity of your time makes it precious—and her desire to secure it creates genuine attraction you can't manufacture through always being available.</p>
+                </div>
+            </div>
+        </turnon>
+
+        <div class="bottom-block">
+            <p>Two psychological triggers that create genuine arousal. Demonstrated competence—let her watch you excel at professional work, physical tasks, social leadership, creative mastery, problem-solving under pressure. Create opportunities for her to witness your competence naturally triggering biological mate-selection arousal. Selective unavailability—maintain genuine priorities beyond her through non-negotiable commitments to mission, sometimes be unavailable for real reasons, never sacrifice priorities or be infinitely available. The scarcity of your time makes it precious triggering competition and obsessive thinking. These aren't tricks—they're biological realities of female attraction psychology.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Understand What Actually Turns Her On?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete system that teaches you to trigger genuine attraction through proven psychological principles.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
